@@ -27,3 +27,26 @@ Then U also have to enter the relative path to the project's directory from the 
 **Note:** Editor asks you automatically for entering relative path to project's directory (see example below).
 ![image](https://user-images.githubusercontent.com/38065313/200162823-29131d22-a806-4240-8a82-e0a4c69d0ce0.png)
 
+
+## Debug from Docker container
+1. First of all it's necessary to run debug server in the container and allow listed port. Add following command to the `entrypoint.sh`:
+
+```shell
+python -m debugpy --listen "0.0.0.0:5678" {run server on 0.0.0.0 host and allowed port}
+```
+
+2. Add next configurations in `docker-compose.yml`:
+```docker-compose.yml
+ports:
+  - "5678:5678"
+cap_add:
+  - SYS_PTRACE
+security_opt:
+  - seccomp:unconfined
+```
+
+3. Put application into the `app` folder in the container.
+
+4. Set up breakpoints.
+
+5. Run debugger.
