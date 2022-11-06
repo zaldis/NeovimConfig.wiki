@@ -1,5 +1,3 @@
-# NVIM Debugger Manual
-
 ## Breakpoints
 Before starting debug session it's necessary to set breakpoints. There are two ways to do so:
 
